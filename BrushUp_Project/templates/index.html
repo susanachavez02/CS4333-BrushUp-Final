@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<a href="{{ url_for('post_project') }}" style="padding: 10px; background: blue; color: white; text-decoration: none;">
+    Post a New Painting Job
+</a>
+
+<h2>Available Painting Projects</h2>
+<div class="project-grid">
+    {% for project in projects %}
+<div class="project-card">
+    <h3>{{ project[2] }}</h3>
+    <p>{{ project[3] }}</p>
+    <div class="meta">
+        <span class="budget">${{ project[4] }}</span>
+        <span class="status"><strong>Status:</strong> {{ project[5] }}</span>
+    </div>
+    
+    <div class="actions" style="margin-top: 15px; display: flex; gap: 10px;">
+        <form action="{{ url_for('complete_project', project_id=project[0]) }}" method="POST">
+            <button type="submit" style="background-color: #27ae60; color: white; border: none; padding: 5px 10px; cursor: pointer;">Mark Completed</button>
+        </form>
+
+        <form action="{{ url_for('delete_project', project_id=project[0]) }}" method="POST" onsubmit="return confirm('Are you sure?')">
+            <button type="submit" style="background-color: #e74c3c; color: white; border: none; padding: 5px 10px; cursor: pointer;">Delete</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

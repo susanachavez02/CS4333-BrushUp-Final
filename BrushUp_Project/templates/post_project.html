@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Post a New Painting Project</h2>
+<form action="{{ url_for('post_project') }}" method="POST" onsubmit="return validateForm()">
+    <div class="form-group">
+        <label for="title">Project Title</label>
+        <input type="text" id="title" name="title" placeholder="e.g. Living Room Wall Repaint" required>
+    </div>
+    <div class="form-group">
+        <label for="description">Detailed Description</label>
+        <textarea id="description" name="description" rows="5" required></textarea>
+    </div>
+    <div class="form-group">
+        <label for="budget">Estimated Budget ($)</label>
+        <input type="number" id="budget" name="budget" min="1" step="0.01" required>
+    </div>
+    <button type="submit" class="btn-submit">List Project</button>
+</form>
+
+<script>
+    // Client-side program to increase usability [cite: 14]
+    function validateForm() {
+        const budget = document.getElementById('budget').value;
+        if (budget <= 0) {
+            alert("Budget must be a positive number.");
+            return false;
+        }
+        return true;
+    }
+</script>
+{% endblock %}
