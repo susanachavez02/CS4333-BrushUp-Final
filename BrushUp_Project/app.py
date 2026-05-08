@@ -6,9 +6,9 @@ app.secret_key = 'brushup_key'
 
 # MySQL Configuration (Update with your AWS details later)
 # app.py
-app.config['MYSQL_HOST'] = '3.14.82.27' 
+app.config['MYSQL_HOST'] = '127.0.0.1' 
 app.config['MYSQL_USER'] = 'admin'
-app.config['MYSQL_PASSWORD'] = 'YourStrongPassword123'
+app.config['MYSQL_PASSWORD'] = 'Superstrongpassword123'
 app.config['MYSQL_DB'] = 'brushup_db'
 
 mysql = MySQL(app)
@@ -30,9 +30,9 @@ def post_project():
         title = request.form['title']
         desc = request.form['description']
         budget = request.form['budget']
-        
+
         cur = mysql.connection.cursor()
-        cur.execute("INSERT INTO Projects (client_id, title, description, budget) VALUES (%s, %s, %s, %s)", 
+        cur.execute("INSERT INTO Projects (client_id, title, description, budget) VALUES (%s, %s, %s,>
                     (1, title, desc, budget))
         mysql.connection.commit()
         cur.close()
